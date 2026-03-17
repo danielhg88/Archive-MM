@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f5f3;
+      --mid: #888;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--white);
+      color: var(--black);
+      font-family: 'EB Garamond', serif;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: transparent;
+      border: 2px solid var(--black);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease;
+    }
+    .cursor.expanded {
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--black);
+    }
+
+    /* ── DOT NAVIGATION ── */
+    .dot-nav {
+      position: fixed;
+      top: 28px; left: 28px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dot-row {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      height: 20px;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--black);
+      flex-shrink: 0;
+      cursor: none;
+    }
+
+    .nav-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--black);
+      opacity: 0;
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: opacity 0.25s ease, max-width 0.3s ease, margin-left 0.3s ease;
+      margin-left: 0;
+    }
+
+    .dot-row:hover .nav-label {
+      opacity: 1;
+      max-width: 120px;
+      margin-left: 10px;
+    }
+
+    .dot-row a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    /* ── YEAR GRID ── */
+    .grid-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 22vh;
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1.5px solid var(--black);
+      box-shadow: 5px 5px 0px var(--black);
+    }
+
+    .year-cell {
+      width: 160px; height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 48px;
+      font-weight: 400;
+      color: var(--black);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s ease;
+      cursor: none;
+    }
+
+    .year-cell::before {
+      content: '';
+      position: absolute;
+      width: 74px; height: 74px;
+      border-radius: 50%;
+      border: 2.2px solid var(--black);
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .year-cell:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .year-cell span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* year label bottom right */
+    .page-label {
+      position: fixed;
+      bottom: 24px;
+      right: 28px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+
+  <!-- DOT NAV -->
+  <nav class="dot-nav">
+    <div class="dot-row">
+      <a href="index.html">
+        <div class="dot"></div>
+        <span class="nav-label">Home</span>
+      </a>
+    </div>
+    <div class="dot-row">
+      <a href="#">
+        <div class="dot"></div>
+        <div class="dot" style="margin-left:4px"></div>
+        <span class="nav-label">DIY</span>
+      </a>
+    </div>
+    <div class="dot-row">
+      <a href="#">
+        <div class="dot"></div>
+        <div class="dot" style="margin-left:4px"></div>
+        <div class="dot" style="margin-left:4px"></div>
+        <span class="nav-label">References</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- YEAR GRID -->
+  <div class="grid-wrap">
+    <div class="year-grid">
+      <a class="year-cell" href="runway.html?year=89"><span>89</span></a>
+      <a class="year-cell" href="runway.html?year=90"><span>90</span></a>
+      <a class="year-cell" href="runway.html?year=91"><span>91</span></a>
+      <a class="year-cell" href="runway.html?year=92"><span>92</span></a>
+      <a class="year-cell" href="runway.html?year=93"><span>93</span></a>
+      <a class="year-cell" href="runway.html?year=94"><span>94</span></a>
+      <a class="year-cell" href="runway.html?year=95"><span>95</span></a>
+      <a class="year-cell" href="runway.html?year=96"><span>96</span></a>
+    </div>
+  </div>
+
+  <div class="page-label">Archive</div>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('.year-cell').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('expanded'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('expanded'));
+    });
+  </script>
+</body>
+</html>
